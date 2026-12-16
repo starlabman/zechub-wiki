@@ -11,6 +11,7 @@ import BlockTime from "./BlockTime";
 import CrosslinkTools from "./CrosslinkTools";
 import DepositCheck from "./DepositCheck";
 import FeeCalculator from "./FeeCalculator";
+import GetPaid from "./GetPaid";
 
 // Tab ids double as the public URL slug, e.g. /tools?tool=address-decoder.
 // Renaming one changes a shareable link, so treat them as part of the API.
@@ -18,6 +19,7 @@ type TabId =
   | "converter"
   | "payment-request"
   | "payment-request-widget"
+  | "get-paid"
   | "address-decoder"
   | "fee-calculator"
   | "linkability"
@@ -59,6 +61,14 @@ const TABS: Tab[] = [
     badge: "ZIP-321",
     title: "Payment Request Widget",
     subtitle: "Generate zcash: URIs with QR codes for easy payment requests",
+  },
+  {
+    id: "get-paid",
+    label: "Get Paid",
+    shortLabel: "Get Paid",
+    badge: "ZIP-321",
+    title: "Get Paid",
+    subtitle: "Create a payment request or an invoice link, with a QR code. Everything stays in your browser.",
   },
   {
     id: "address-decoder",
@@ -106,7 +116,7 @@ const TABS: Tab[] = [
     shortLabel: "Deposit",
     badge: "Can I Shield",
     title: "Deposit Check",
-    subtitle: "Can you deposit and withdraw shielded ZEC? Checked on-chain",
+    subtitle: "What exchanges and swaps did with shielded ZEC deposits",
   },
   {
     id: "crosslink",
@@ -207,6 +217,7 @@ export default function ToolTabs() {
           {active === "converter" && <ZecToZatsConverter />}
           {active === "payment-request" && <PaymentRequestBuilder />}
           {active === "payment-request-widget" && <PaymentRequestWidget />}
+          {active === "get-paid" && <GetPaid />}
           {active === "address-decoder" && <AddressDecoder />}
           {active === "fee-calculator" && <FeeCalculator />}
           {active === "linkability" && <LinkabilityCheck />}

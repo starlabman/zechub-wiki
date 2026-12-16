@@ -80,3 +80,12 @@ test("the locale prefix survives a tool switch", async ({ page }) => {
   await clickTab(page, "Address Decoder", "address-decoder");
   await expect(page).toHaveURL(`${BASE}/es/tools?tool=address-decoder`);
 });
+
+test("the Get Paid tool can be linked to and switches between its two modes", async ({ page }) => {
+  await page.goto(`${BASE}/tools?tool=get-paid`);
+  await expect(heading(page)).toHaveText("Get Paid");
+  await expect(page.locator("#get-paid-tab-request")).toHaveAttribute("aria-selected", "true");
+  await page.locator("#get-paid-tab-invoice").click();
+  await expect(page.locator("#get-paid-tab-invoice")).toHaveAttribute("aria-selected", "true");
+  await expect(page.locator("#get-paid-title")).toBeVisible();
+});
